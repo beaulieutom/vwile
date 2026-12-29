@@ -51,6 +51,13 @@ node check.mjs
 
 ## État de passation
 
-Le dernier commit GitHub est `b8c8d6f`. Les fichiers `dist/game-features.js`, `dist/sound.js`, `dist/style.css` et `check.mjs` contiennent les derniers ajustements locaux de l’animation courte et spectaculaire du booster ; ils sont présents dans ce dossier mais doivent être commités et publiés si l’on veut les envoyer en production.
+Mis à jour le 29 décembre 2026. Le commit `80cc797` a publié l’ouverture de booster en 2,7 s et corrections d’affichage (cartes visibles jusqu’à la révélation, faisceau adouci, logo du paquet, badges des cartes, récapitulatif mobile).
 
-Le site déjà publié conserve la version précédente fonctionnelle. Ne pas supprimer `.openai/hosting.json` : il contient l’identifiant Sites nécessaire aux publications.
+Le commit suivant publie les corrections mobiles situées à la fin de `dist/style.css` : hauteur de la bannière d’accueil et capacités des petites cartes. `git status` et `git log origin/main..` montrent les éventuels changements non publiés.
+
+## Publication
+
+- Tout push sur `main` publie automatiquement : GitHub Actions lance `node check.mjs`, puis envoie `dist/` sur https://tcg.lustre-auto.fr/.
+- `npm run ship -- "message"` commite tous les fichiers du dossier, puis pousse, donc publie.
+- La publication Sites privée est séparée et n’est pas mise à jour par GitHub. Ne pas supprimer `.openai/hosting.json` : il contient l’identifiant Sites nécessaire à ces publications.
+- `npm run check` ne vérifie que la syntaxe de `dist/app.js` ; les tests complets se lancent avec `node check.mjs`.
