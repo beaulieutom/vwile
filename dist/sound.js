@@ -18,8 +18,8 @@ const gameSound=(()=>{
   if(kind==='impact'){noise(ctx,t,.32,.24,type==='Sol'?360:2200);tone(ctx,t,pitch,pitch*.25,.33,.12,'triangle');if(type==='Temps'||type==='Lumière')tone(ctx,t+.08,pitch*2,pitch*1.6,.4,.035);}
   if(kind==='support'){[1,1.25,1.5].forEach((n,i)=>tone(ctx,t+i*.09,440*n,460*n,.4,.045));}
   if(kind==='pack'){noise(ctx,t,.32,.10,2800);tone(ctx,t,180,330,.28,.04,'triangle');}
-  if(kind==='tear'){for(let i=0;i<9;i++)noise(ctx,t+i*.085,.10,.13+i*.008,1700+i*340);noise(ctx,t+.76,.42,.18,3800);tone(ctx,t+.82,150,55,.26,.08,'triangle');}
-  if(kind==='glow'){[220,330,440,660].forEach((n,i)=>tone(ctx,t+i*.12,n,n*1.06,1.2,.035));}
+  if(kind==='tear'){for(let i=0;i<7;i++)noise(ctx,t+i*.065,.08,.13+i*.008,1700+i*340);noise(ctx,t+.46,.28,.18,3800);tone(ctx,t+.52,150,55,.22,.08,'triangle');}
+  if(kind==='glow'){[220,330,440,660].forEach((n,i)=>tone(ctx,t+i*.08,n,n*1.08,.65,.045));}
   if(kind==='reveal'){noise(ctx,t,.1,.07,4200);tone(ctx,t,660,900,.22,.045);}
   if(kind==='finale'){[262,330,392,524,784].forEach((n,i)=>tone(ctx,t+i*.09,n,n*1.015,1.1,.05));noise(ctx,t,.65,.06,5200);}
  }
